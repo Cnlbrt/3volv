@@ -132,13 +132,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .chat .me{justify-self:end;background:var(--ink);color:var(--bg);border-bottom-right-radius:6px}.chat .co{background:var(--pane);border-bottom-left-radius:6px}
 .two .ex{margin-top:auto;padding-top:24px}
 
-/* Books */
-.books{background:var(--bg)}
-.books{padding-block:clamp(64px,7vw,96px)}.books .hd{margin-bottom:32px}
-.books ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px);border-top:2px solid var(--ink)}
-.books li{padding:16px 0;border-bottom:1px solid var(--line)}
-.books li b{display:block;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em}.books li span{color:var(--mute);font-size:16px}
-.books .ex{margin-top:20px}
 
 /* End */
 .end{background:var(--orange);color:var(--night);padding-bottom:0;overflow:clip}
@@ -168,7 +161,7 @@ footer{background:var(--night);color:#b9b8cc;font-size:14px;padding:28px 0}foote
 @media(max-width:560px){body{font-size:16px}.top{padding:14px 0}.top .logo{width:118px}
 .chip{min-width:0;padding:10px 14px;border-radius:16px}.chip b{font-size:25px}.chip b small{font-size:15px}.chip.a{padding-right:46px}.chip.a .okc{top:10px;right:10px}.chip.a{top:27%}.chip.b{bottom:-17%}
 .stage{border-radius:26px;margin-inline:-8px;padding:16px 12px 12px}.set{grid-template-columns:14px minmax(0,.9fr) minmax(0,1.5fr) 54px;gap:8px}.kg{font-size:23px}.rp{grid-template-columns:40px minmax(0,1fr) 40px}.rp button{width:40px}.rp output{font-size:19px}.rp small{display:none}
-.seg button{font-size:15px}.books ol{grid-template-columns:minmax(0,1fr)}.books li{padding:12px 0}.books li b{font-size:18px}.eh{grid-template-columns:minmax(0,1fr)}.q li{grid-template-columns:minmax(0,1fr) 112px}.say{flex-wrap:wrap}}
+.seg button{font-size:15px}.eh{grid-template-columns:minmax(0,1fr)}.q li{grid-template-columns:minmax(0,1fr) 112px}.say{flex-wrap:wrap}}
 @media(max-width:360px){h2{font-size:30px}h1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* install */
@@ -236,10 +229,6 @@ footer{background:var(--night);color:#b9b8cc;font-size:14px;padding:28px 0}foote
   <div class="chat" id="chat"><p class="me">Oggi sono stanca. Che peso metto?</p><p class="co">Fai il riscaldamento e parti dal peso previsto. Se nella prima serie non arrivi alle rep minime, abbasso io quelle dopo.</p><p class="me">E se invece vola via?</p><p class="co">Allora lo alzo. Dopo la prima serie lo sappiamo.</p></div><p class="ex">Conversazione di esempio. Il coach è un'intelligenza artificiale.</p></div></div>
 </div></section>
 
-<section class="books" id="libri" data-od-id="libri"><div class="w">
- <div class="hd r"><h2>Costruita studiando otto libri.</h2></div>
- <ol id="books"></ol><p class="ex">Titoli consultati per costruire l'app. Gli autori non hanno rapporti con 3VOLV.</p>
-</div></section>
 </main>
 
 <section class="end" data-od-id="fine"><div class="w eh"><div class="tile r"><svg role="img" aria-label="Icona di 3VOLV" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#0a0a1e"/><path fill="#f15223" transform="translate(72.66 82.88) scale(0.3450)" d="M175.8 295.9C252.8 215.8 317.7 136.8 400.4 136.8L833.8 136.8C945.6 136.8 1008.6 177.7 1008.6 253.9C1008.6 355.8 877.7 422.8 752.8 448.2C875.4 460.4 969.4 511.3 969.4 611.1C969.4 746.7 839.8 856.7 646.7 856.7L104.4 856.7C195.2 790.7 267.5 697.4 422.1 697.4L643.1 697.4C719.6 697.4 767.9 659.5 767.9 607.9C767.9 567.9 734.5 536.7 647 536.7L614.2 536.7C431.3 536.7 327.2 613.8 232.4 685.3C157.4 741.8 99.3 798.8 18.6 866.7C91.3 740.7 207.8 601.4 377.7 517.6C544.9 440.2 651.7 430.1 798.4 295.9L175.8 295.9Z"/></svg></div><div class="r" style="--n:1"><h2>Si comincia dal riscaldamento.</h2><div class="cta"><button class="btn dk" type="button" data-install hidden>Installa 3VOLV</button><a class="btn dk" data-od-id="open-end" href="https://claude.ai/artifact/Aqg6UnpMdZsZbYsQNTHjoY">Apri l'app <svg class="i" aria-hidden="true"><use href="#ar"/></svg></a></div></div></div>
@@ -387,7 +376,6 @@ const drawQ=()=>{$('#q').innerHTML=Q.map((q,i)=>`<li><span id="q${i}">${q}</span
 drawQ();$('#q').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;A[b.dataset.q]=+b.dataset.v;drawQ();$(`[data-q="${b.dataset.q}"][data-v="${b.dataset.v}"]`).focus()});
 if(!calm){const ps=$$('#chat p');ps.forEach(p=>p.style.visibility='hidden');seen($('#chat'),()=>ps.forEach((p,i)=>setTimeout(()=>{p.style.visibility='';p.classList.add('in2')},300+i*900)))}
 
-$('#books').innerHTML=[['The Muscle and Strength Pyramid: Training','Helms, Morgan, Valdez'],['The Muscle and Strength Pyramid: Nutrition','Helms, Morgan, Valdez'],['Science and Development of Muscle Hypertrophy','Brad Schoenfeld'],['Scientific Principles of Hypertrophy Training','Mike Israetel e altri'],['ROAR','Stacy Sims, Selene Yeager'],['Glute Lab','Bret Contreras, Glen Cordoza'],['The Muscle Ladder','Jeff Nippard'],["The Women's Book",'Lyle McDonald']].map(([t,a])=>`<li class="r"><b lang="en">${t}</b><span>${a}</span></li>`).join('');
 
 // Entrances, and the wordmark that closes up as you reach the end
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});$$('.r').forEach(e=>ro.observe(e));
