@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3VOLV</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f15223">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+html,body{height:100%;margin:0}body{background:#f15223;display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:24px 24px calc(28px + env(safe-area-inset-bottom));font:800 19px/1 system-ui,sans-serif}
+svg{flex:1;min-height:0;width:min(74vw,360px)}a{display:flex;align-items:center;justify-content:center;width:100%;max-width:420px;min-height:60px;border-radius:16px;background:#fff;color:#0a0a1e;text-decoration:none}a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+</style>
+</head>
+<body>
+<svg viewBox="0 118 1024 768" role="img" aria-label="3VOLV"><path fill="#fff" d="M175.8 295.9C252.8 215.8 317.7 136.8 400.4 136.8L833.8 136.8C945.6 136.8 1008.6 177.7 1008.6 253.9C1008.6 355.8 877.7 422.8 752.8 448.2C875.4 460.4 969.4 511.3 969.4 611.1C969.4 746.7 839.8 856.7 646.7 856.7L104.4 856.7C195.2 790.7 267.5 697.4 422.1 697.4L643.1 697.4C719.6 697.4 767.9 659.5 767.9 607.9C767.9 567.9 734.5 536.7 647 536.7L614.2 536.7C431.3 536.7 327.2 613.8 232.4 685.3C157.4 741.8 99.3 798.8 18.6 866.7C91.3 740.7 207.8 601.4 377.7 517.6C544.9 440.2 651.7 430.1 798.4 295.9L175.8 295.9Z"/></svg>
+<a id="go" href="https://claude.ai/artifact/Aqg6UnpMdZsZbYsQNTHjoY">Entra</a>
+<script>
+// The installed icon opens here. Go straight to the app, but only once per launch, so "back" doesn't bounce.
+if(!sessionStorage.getItem('gone'))addEventListener('load',()=>setTimeout(()=>{sessionStorage.setItem('gone','1');location.href=document.getElementById('go').href},50));
+</script>
+</body>
+</html>
